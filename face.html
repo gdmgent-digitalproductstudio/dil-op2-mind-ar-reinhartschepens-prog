@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-face-aframe.prod.js"></script>
+    <script src="scripts/face.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Face Tracking</title>
+  </head>
+  <body class="face-page">
+    <a class="back-link" href="index.html">Terug naar start</a>
+    <button id="toggle-headmic" class="face-toggle">Toon headmic</button>
+
+    <a-scene
+      mindar-face="autoStart: true;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-assets>
+        <a-asset-item
+          id="face-model"
+          src="assets/lowpoly_mc_donalds_hat.glb"
+        ></a-asset-item>
+        <a-asset-item
+          id="headmic-model-asset"
+          src="assets/simple_headmic.glb"
+        ></a-asset-item>
+        <audio id="bg-music" src="assets/mcdonalds-beeping-sound.mp3"></audio>
+      </a-assets>
+
+      <a-camera active="false" position="0 0 0"></a-camera>
+
+      <a-entity mindar-face-target="anchorIndex: 168">
+        <a-gltf-model
+          src="#face-model"
+          position="0 -3.5 -1"
+          rotation="0 180 0"
+          scale="70 80 70"
+        ></a-gltf-model>
+        <a-gltf-model
+          id="headmic-model"
+          src="#headmic-model-asset"
+          position="-0.6 -0.6 -0.5"
+          rotation="0 0 0"
+          scale="10 10 10"
+          visible="false"
+        ></a-gltf-model>
+      </a-entity>
+
+      <a-entity
+        sound="src: #bg-music; autoplay: true; loop: true; positional: false; volume: 0"
+      ></a-entity>
+    </a-scene>
+  </body>
+</html>
